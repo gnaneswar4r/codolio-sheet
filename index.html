@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Question Management Sheet</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="topbar">
+        <div>
+          <h1 id="sheet-title">Question Management Sheet</h1>
+          <p>Topics, sub-topics, and questions with full CRUD + drag-and-drop ordering.</p>
+        </div>
+        <button id="sync-btn" class="btn">Sync from API</button>
+      </header>
+
+      <div id="error" class="error hidden"></div>
+
+      <section class="add-row">
+        <input id="new-topic-input" placeholder="Create new topic" />
+        <button id="add-topic-btn" class="btn">Add Topic</button>
+      </section>
+
+      <section id="topics-root" class="topics"></section>
+    </main>
+
+    <template id="question-template">
+      <article class="question draggable" draggable="true">
+        <span class="drag">⋮⋮</span>
+        <input class="q-text" />
+        <select class="q-difficulty">
+          <option>Easy</option>
+          <option>Medium</option>
+          <option>Hard</option>
+        </select>
+        <button class="btn small save-question">Save</button>
+        <button class="btn small danger delete-question">Delete</button>
+      </article>
+    </template>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
